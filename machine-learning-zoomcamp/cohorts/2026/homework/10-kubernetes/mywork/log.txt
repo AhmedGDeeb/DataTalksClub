@@ -1,0 +1,236 @@
+-kubernetes> docker version
+Client:
+ Version:           24.0.6
+ API version:       1.43
+ Go version:        go1.20.7
+ Git commit:        ed223bc
+ Built:             Mon Sep  4 12:32:48 2023
+ OS/Arch:           windows/amd64
+ Context:           default
+Server: Docker Desktop 4.24.1 (123237)
+ Engine:
+  API version:      1.43 (minimum version 1.12)
+  Go version:       go1.20.7
+  Git commit:       1a79695
+  Built:            Mon Sep  4 12:32:16 2023
+  Version:          1.6.22
+  GitCommit:        8165feabfdfe38c65b599c4993d227328c231fca
+ runc:
+  Version:          1.1.8
+  GitCommit:        v1.1.8-0-g82f18fe
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes> python --version
+Python 3.14.7
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes> kubectl version --client
+WARNING: This version information is deprecated and will be replaced with the output from kubectl version --short.  Use --output=yaml|json to get the full version.
+Client Version: version.Info{Major:"1", Minor:"27", GitVersion:"v1.27.2", GitCommit:"7f6f68fdabc4df88cfea2dcf9a19b2b830f1e647", GitTreeState:"clean", BuildDate:"2023-05-17T14:20:07Z", GoVersion:"go1.20.4", Compiler:"gc", Platform:"windows/amd64"}
+Kustomize Version: v5.0.1
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes> kind --version
+kind version 0.33.0
+
+
+
+
+# Q1
+
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10\homework\10-kubernetes> docker run --rm -p 9696:9696 zoomcamp-model:2026-hw10
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9696 (Press CTRL+C to quit)      
+INFO:     192.168.65.1:61409 - "POST /predict HTTP/1.1" 200 OK
+INFO:     192.168.65.1:61410 - "POST /predict HTTP/1.1" 200 OK
+
+(mlzoomcamp-2026-deployment) PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomearning-zoomcamp\cohorts\2026\homework\05-deployment> python q6_test.py      
+{'conversion_probability': 0.769799, 'conversion': True}
+
+# Q2
+
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes> kind --version
+kind version 0.33.0
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes> kubectl version --client
+WARNING: This version information is deprecated and will be replaced with the output from kubectl version --short.  Use --output=yaml|json to get the full version.
+Client Version: version.Info{Major:"1", Minor:"27", GitVersion:"v1.27.2", GitCommit:"7f6f68fdabc4df88cfea2dcf9a19b2b830f1e647", GitTreeState:"clean", BuildDate:"2023-05-17T14:20:07Z", GoVersion:"go1.20.4", Compiler:"gc", Platform:"windows/amd64"}
+Kustomize Version: v5.0.1
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes>
+
+
+# Q3
+
+Question 3 is **conceptual** — no commands needed. The homework asks:
+
+> *What is the smallest deployable computing unit that Kubernetes creates and manages?*
+
+## Answer: **Pod**
+
+Options were: Node / **Pod** / Deployment / Service.
+
+### Why
+
+- **Node** — a machine/server (e.g. an EC2 instance) that *runs* pods. Not the smallest unit.
+- **Pod** — the smallest deployable unit Kubernetes creates and manages. It wraps one or more containers that share network/storage. From the module: *"a pod is approximately a Docker container that runs on a node."*
+- **Deployment** — a group of pods with the same image/config (manages pods, not the smallest unit).
+- **Service** — an entry point/load balancer in front of a deployment (routes traffic to pods).
+
+So the hierarchy is: **Node → Pod → Deployment → Service**.
+
+## What to do
+
+1. In the quiz, select **Pod**.
+2. Done — 1 point.
+
+> No terminal step is required for Q3. The next hands-on step is **Question 4**, which needs the cluster:
+> ```powershell
+> kind create cluster --name mlzoomcamp-2026
+> kubectl get services --context kind-mlzoomcamp-2026
+> ```
+> Say the word and I'll walk you through Q4.
+
+
+# Q4
+camp\cohorts\2026\homework\05-deployment> kind get clusters
+No kind clusters found.
+
+PS D:\2026\DataTalksClub\DataTalksClub> kind create cluster --name mlzoomcamp-2026
+Creating cluster "mlzoomcamp-2026" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes �📦   ...
+ ✓ Preparing nodes �📦
+ • Writing configuration �📜  ...
+ ✓ Writing configuration �📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI �🔌  ...
+ ✓ Installing CNI �🔌
+ • Installing StorageClass �💾  ...
+ ✓ Installing StorageClass �💾
+Set kubectl context to "kind-mlzoomcamp-2026"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-mlzoomcamp-2026
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community �🙂
+PS D:\2026\DataTalksClub\DataTalksClub>
+
+
+
+
+PS D:\2026\DataTalksClub\DataTalksClub> kubectl cluster-info --context kind-mlzoomcamp-2026
+Kubernetes control plane is running at https://127.0.0.1:57059
+CoreDNS is running at https://127.0.0.1:57059/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+
+
+
+PS D:\2026\DataTalksClub\DataTalksClub> kubectl cluster-info --context kind-mlzoomcamp-2026
+Kubernetes control plane is running at https://127.0.0.1:57059
+CoreDNS is running at https://127.0.0.1:57059/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+PS D:\2026\DataTalksClub\DataTalksClub> kubectl get services --context kind-mlzoomcamp-2026
+NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   3m27s
+
+# Q5
+
+Question 5 is **conceptual + one hands-on command**. The homework asks:
+
+> *Which command performs this operation?* (loading a local image into the kind cluster)
+
+## Answer: **`kind load docker-image`**
+
+Options were: `kind create cluster` / `kind build node-image` / **`kind load docker-image`** / `kubectl apply`.
+
+### Why
+
+- **`kind create cluster`** — creates the cluster; doesn't load images.
+- **`kind build node-image`** — builds a custom node image (advanced, not for this).
+- **`kind load docker-image`** — loads an image from your host Docker daemon into the kind nodes. ✅
+- **`kubectl apply`** — applies manifests; it doesn't transfer images.
+
+# Q6
+
+PS D:\2026\DataTalksClub\DataTalksClub> kubectl cluster-info --context kind-mlzoomcamp-2026
+Kubernetes control plane is running at https://127.0.0.1:57059
+CoreDNS is running at https://127.0.0.1:57059/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+PS D:\2026\DataTalksClub\DataTalksClub> kubectl get services --context kind-mlzoomcamp-2026
+NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   3m27s
+PS D:\2026\DataTalksClub\DataTalksClub> docker images zoomcamp-model:2026-hw10
+REPOSITORY       TAG         IMAGE ID       CREATED        SIZE
+zoomcamp-model   2026-hw10   e32783b56458   2 months ago   686MB
+PS D:\2026\DataTalksClub\DataTalksClub> kind load docker-image zoomcamp-model:2026-hw10 --name mlzoomcamp-2026
+Image: "zoomcamp-model:2026-hw10" with ID "sha256:e32783b56458e9ec0fe14232403d5947860a695d38813b5ee395ecb7e040b24c" not yet present on node "mlzoomcamp-2026-control-plane", loading...
+PS D:\2026\DataTalksClub\DataTalksClub>
+PS D:\2026\DataTalksClub\DataTalksClub> docker exec -it mlzoomcamp-2026-control-plane crictl images | findstr zoomcamp-model
+docker.io/library/zoomcamp-model                2026-hw10            e32783b56458e       700MB
+PS D:\2026\DataTalksClub\DataTalksClub>
+
+
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl apply -f deployment.yaml orkshop\k8s> kubectl apply -f deployment.yaml --context kind-mlzoomcamp-2026
+deployment.apps/clothing-classifier unchanged
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl rollout status deploymentorkshop\k8s> kubectl rollout status deployment/clothing-classifier --context kind-mlzoomcamp-2026     
+deployment "clothing-classifier" successfully rolled out
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl get pods --context kind-morkshop\k8s> kubectl get pods --context kind-mlzoomcamp-2026 -w
+NAME                                   READY   STATUS    RESTARTS   AGE
+clothing-classifier-6b86c6798f-42hfz   1/1     Running   0          4m16s
+clothing-classifier-6b86c6798f-cjkhb   1/1     Running   0          4m55s
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> Select-String -Path deployment.yaml -Pattern "containerPort" 
+
+deployment.yaml:22:        - containerPort: 9696 
+
+
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s>
+
+
+
+
+(mlzoomcamp-2026-deployment) PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\05-deployment> kubectl get pods --context kind-mlzoomcamp-2026
+NAME                                   READY   STATUS    RESTARTS   AGE     
+clothing-classifier-6b86c6798f-42hfz   1/1     Running   0          4m34s   
+clothing-classifier-6b86c6798f-cjkhb   1/1     Running   0          5m13s   
+(mlzoomcamp-2026-deployment) PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\05-deployment>
+
+9696
+
+# Q7
+
+k\10-kubernetes\workshop\k8s> kubectl apply -f service.yaml --context kind-mlzoomcampk\10-kubernete-2026
+service/clothing-classifier unchanged
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetek\10-kubernetes\workshop\k8s> kubectl get service clothing-classifier --context kind-6mlzoomcamp-2026                                                                                                      bectl port-forward service/clo
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE    
+clothing-classifier   NodePort   10.96.169.195   <none>        80:30080/TCP   10m    k\10-kubernete
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homewor026k\10-kubernetes\workshop\k8s> kubectl get endpoints clothing-classifier --context kind-mlzoomcamp-2026                                                                                  s\workshop\k8s> ku
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice 
+NAME                  ENDPOINTS                         AGE                          k\10-kubernete
+clothing-classifier   10.244.0.8:9696,10.244.0.9:9696   10m                          6 -o jsonpath=
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl get service clothing-classifier --context kind-mlzoomcamp-2026 -o jsonpath="{.spec.selector}"                                       k\10-kubernete
+{"app":"clothing-classifier"}                                                        nd-mlzoomcamp-
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl port-forward service/clothing-classifier 9696:80 --context kind-mlzoomcamp-2026
+Forwarding from 127.0.0.1:9696 -> 9696
+Forwarding from [::1]:9696 -> 9696
+Handling connection for 9696
+
+mlzoomcamp-2026-deployment) PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\05-deployment> python q6_test.py  
+{'conversion_probability': 0.769799, 'conversion': True}
+(mlzoomcamp-2026-deployment) PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\05-deployment>
+
+# Q8
+
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl apply -f hpa.yaml --context kind-mlzoomcamp-2026
+horizontalpodautoscaler.autoscaling/clothing-classifier-hpa unchanged
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl get hpa clothing-classifier-hpa --context kind-mlzoomcamp-2026
+NAME                      REFERENCE                        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+clothing-classifier-hpa   Deployment/clothing-classifier   cpu: <unknown>/50%   2    
+     10        2          54s
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s> kubectl get hpa clothing-classifier-hpa --context kind-mlzoomcamp-2026 -o jsonpath="{.spec.maxReplicas}"
+10
+PS D:\2026\DataTalksClub\DataTalksClub\machine-learning-zoomcamp\cohorts\2026\homework\10-kubernetes\workshop\k8s>
+

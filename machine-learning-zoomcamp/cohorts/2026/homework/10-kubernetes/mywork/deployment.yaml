@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clothing-classifier
+  labels:
+    app: clothing-classifier
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: clothing-classifier
+  template:
+    metadata:
+      labels:
+        app: clothing-classifier
+    spec:
+      containers:
+      - name: clothing-classifier
+        image: zoomcamp-model:2026-hw10
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 9696
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 9696
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 9696
+          initialDelaySeconds: 5
+          periodSeconds: 5
